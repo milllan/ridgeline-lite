@@ -33,7 +33,7 @@ export async function getStaticPaths() {
 }
 
 const { brand } = Astro.props;
-const { Content } = await render(brand);
+const { Content, headings } = await render(brand);
 const services = (await getPublished('services')).sort(
   (a, b) => a.data.order - b.data.order,
 );
@@ -50,8 +50,12 @@ const FAULT_PAGES: [RegExp, string][] = [
   [/ležajevi|zaptivač/i, 'zamena-lezajeva-zaptivaca'],
   [/modul|programator/i, 'popravka-programatora'],
 ];
+/** Motors have no service page; the article on this page covers them. */
+const faultsHeading = headings.find((heading) => /^šta se kvari/i.test(heading.text));
 const faultHref = (fault: string) =>
-  `/usluge/${FAULT_PAGES.find(([pattern]) => pattern.test(fault))?.[1] ?? 'popravka-ves-masina'}/`;
+  /motor/i.test(fault) && faultsHeading
+    ? `#${faultsHeading.slug}`
+    : `/usluge/${FAULT_PAGES.find(([pattern]) => pattern.test(fault))?.[1] ?? 'popravka-ves-masina'}/`;
 ---
 
 <BaseLayout
