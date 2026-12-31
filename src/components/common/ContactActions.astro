@@ -1,16 +1,25 @@
 ---
 /**
  * Contact buttons for dark sections, in one fixed order: call, Viber,
- * quote form. Calls are the main job of the site, so the call is always
- * the bright button. Viber renders only when siteConfig.viberHref is set.
+ * quote form, then who answers and when. Calls are the main job of the
+ * site, so the call is always the bright button. Viber renders only when
+ * siteConfig.viberHref is set.
  */
 import { siteConfig } from '../../config/site';
 import Button from './Button.astro';
 import Icon from './Icon.astro';
 import OpenStatusDot from './OpenStatusDot.astro';
+
+interface Props {
+  /** Adds the free visit and warranty line. */
+  promise?: boolean;
+}
+
+const { promise = false } = Astro.props;
+const [hours] = siteConfig.hours;
 ---
 
-<div class="mt-8 flex flex-wrap items-center gap-4">
+<div class="mt-6 flex flex-wrap items-center gap-3">
   <Button href={siteConfig.phoneHref} size="lg">
     <OpenStatusDot inLink />
     <Icon name="phone" class="h-5 w-5" />
@@ -25,4 +34,8 @@ import OpenStatusDot from './OpenStatusDot.astro';
     )
   }
   <Button href="/zatrazi-ponudu/" variant="outline-light" size="lg">Zatražite ponudu</Button>
+</div>
+<div class="mt-4 space-y-1 text-sm font-medium text-slate-200">
+  <p>Na telefon se javlja majstor Dejan. {hours.days}, {hours.open}-{hours.close}.</p>
+  {promise && <p>Dolazak i konstatacija su besplatni uz popravku. Garancija na delove traje godinu dana.</p>}
 </div>

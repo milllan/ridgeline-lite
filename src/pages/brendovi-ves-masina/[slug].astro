@@ -21,7 +21,8 @@ import FaqSection from '../../components/sections/FaqSection.astro';
 import BrandLogos from '../../components/sections/BrandLogos.astro';
 import LocationLinks from '../../components/sections/LocationLinks.astro';
 import { siteConfig } from '../../config/site';
-import heroImage from '../../assets/hero/home-hero.jpg';
+import workshop from '../../assets/workshop/radionica-zid-sa-alatom.jpg';
+import candyVan from '../../assets/workshop/candy-ves-masina-u-kombiju.jpg';
 
 export async function getStaticPaths() {
   const brands = await getPublished('brands');
@@ -36,6 +37,21 @@ const { Content } = await render(brand);
 const services = (await getPublished('services')).sort(
   (a, b) => a.data.order - b.data.order,
 );
+
+const photo =
+  brand.id.replace(/\.mdx$/, '') === 'candy'
+    ? { src: candyVan, alt: 'Candy veš mašina u kombiju majstora Dejana, na putu za radionicu' }
+    : { src: workshop, alt: 'Zid sa alatom i radni sto u radionici majstora Dejana u Rakovici' };
+
+/** The service page that covers a fault; the general one for the rest. */
+const FAULT_PAGES: [RegExp, string][] = [
+  [/pumpa/i, 'zamena-pumpe'],
+  [/grejač/i, 'zamena-grejaca'],
+  [/ležajevi|zaptivač/i, 'zamena-lezajeva-zaptivaca'],
+  [/modul|programator/i, 'popravka-programatora'],
+];
+const faultHref = (fault: string) =>
+  `/usluge/${FAULT_PAGES.find(([pattern]) => pattern.test(fault))?.[1] ?? 'popravka-ves-masina'}/`;
 ---
 
 <BaseLayout
@@ -50,30 +66,35 @@ const services = (await getPublished('services')).sort(
       { label: 'Marke', href: '/brendovi-ves-masina/' },
       { label: brand.data.name },
     ]}
-    image={heroImage}
-    imageAlt="Servis veš mašina na terenu u Beogradu"
-    imageCaption="Ilustracija"
+    photo={photo.src}
+    photoAlt={photo.alt}
     actions
   />
 
-  <section class="bg-white py-16 md:py-20">
+  <section class="bg-white py-10 md:py-16">
     <div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
-      <div class="prose max-w-none">
-        <Content />
-      </div>
-
-      <h2 class="mt-10 font-heading text-xl font-bold uppercase text-dark">
+      <h2 class="font-heading text-2xl font-bold uppercase text-dark">
         Najčešći kvarovi na {brand.data.name} veš mašinama
       </h2>
-      <ul class="mt-4 flex flex-wrap gap-2">
+      <ul class="mb-10 mt-3 border-t border-slate-200">
         {
           brand.data.commonFaults.map((fault) => (
-            <li class="rounded-full border border-slate-200 bg-surface px-4 py-1.5 text-sm font-medium text-slate-600">
-              {fault}
+            <li class="border-b border-slate-200">
+              <a
+                href={faultHref(fault)}
+                class="flex items-center justify-between py-3 font-semibold text-dark hover:text-primary-ink"
+              >
+                {fault}
+                <Icon name="chevron-right" class="h-5 w-5 shrink-0 text-primary" />
+              </a>
             </li>
           ))
         }
       </ul>
+
+      <div class="prose max-w-none">
+        <Content />
+      </div>
 
       <div class="mt-8 flex flex-wrap items-center gap-4">
         <Button href={siteConfig.phoneHref}>
@@ -99,13 +120,13 @@ const services = (await getPublished('services')).sort(
     />
   )}
 
-  <section class="bg-white py-16 md:py-20">
+  <section class="bg-white py-12 md:py-16">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
       <h2 class="font-heading text-2xl font-bold uppercase tracking-wide text-dark">
         Usluge za {brand.data.name} veš mašine
       </h2>
       <div class="mt-8">
-        <ServicesGrid services={services} />
+        <ServicesGrid services={services} compact />
       </div>
     </div>
   </section>

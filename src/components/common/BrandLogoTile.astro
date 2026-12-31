@@ -19,14 +19,20 @@ const { brand, tabindex, variant = 'grid' } = Astro.props;
 const liClass =
   variant === 'strip'
     ? 'min-w-[150px] flex-1 basis-0'
-    : 'w-full sm:w-[calc((100%-2rem)/3)] lg:w-[calc((100%-4rem)/5)]';
+    : 'w-[calc((100%-1rem)/3)] sm:w-[calc((100%-3rem)/4)] lg:w-[calc((100%-6rem)/7)]';
+// The grid shows names on phones: three tiles in a row are too narrow for
+// the wide logos (Electrolux would be 10 px tall).
+const isGrid = variant === 'grid';
 ---
 
 <li class={liClass}>
   <a
     href={`/brendovi-ves-masina/${brand.slug}-majstor/`}
     tabindex={tabindex}
-    class="group flex h-20 items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white px-4 shadow-sm transition-colors hover:border-primary/50 focus-visible:border-primary/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/30"
+    class:list={[
+      isGrid ? 'h-12 px-1 sm:h-20 sm:px-4' : 'h-20 px-4',
+      'group flex items-center justify-center rounded-lg border border-slate-200 bg-white transition-colors hover:border-primary/50 focus-visible:border-primary/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/30',
+    ]}
   >
     {brand.logo ? (
       <img
@@ -36,10 +42,19 @@ const liClass =
         width={110}
         height={40}
         loading="lazy"
-        class="max-h-10 w-auto opacity-70 grayscale transition-all group-hover:opacity-100 group-hover:grayscale-0 group-focus-visible:opacity-100 group-focus-visible:grayscale-0"
+        class:list={[
+          isGrid && 'hidden sm:block',
+          'max-h-10 w-auto max-w-full opacity-70 grayscale transition-[opacity,filter] group-hover:opacity-100 group-hover:grayscale-0 group-focus-visible:opacity-100 group-focus-visible:grayscale-0',
+        ]}
       />
-    ) : (
-      <span class="font-heading text-lg font-bold uppercase tracking-wide text-slate-500">
+    ) : null}
+    {(isGrid || !brand.logo) && (
+      <span
+        class:list={[
+          brand.logo && 'sm:hidden',
+          'font-heading text-base font-bold uppercase tracking-wide text-slate-600 sm:text-xl',
+        ]}
+      >
         {brand.name}
       </span>
     )}

@@ -1,0 +1,25 @@
+---
+/**
+ * One real photo in a hero: a low strip on phones, a 4:3 picture beside
+ * the text on desktop. Never darkened and never behind text.
+ */
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+
+interface Props {
+  src: ImageMetadata;
+  alt: string;
+}
+
+const { src, alt } = Astro.props;
+---
+
+<Image
+  src={src}
+  alt={alt}
+  widths={[480, 820, 1120]}
+  sizes="(min-width: 1024px) 560px, 100vw"
+  class="h-52 w-full object-cover sm:h-72 lg:h-auto lg:rounded-lg lg:aspect-[4/3]"
+  loading="eager"
+  fetchpriority="high"
+/>

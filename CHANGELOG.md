@@ -4,6 +4,18 @@ All notable changes to this fork are documented here. The format loosely
 follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.56.0] - 2026-12-31
+
+Redizajn "Dejanova radionica" (epic #155, peta stavka). Prave fotografije radionice
+umesto AI slike i Pexels fotografija: na naslovnoj, markama, uslugama i u slici za
+deljenje linka. Fotografija je pored teksta (na telefonu ispod dugmadi), nikad
+zatamnjena iza teksta. Poziv je odmah posle prve rečenice, uz ko se javlja i radno
+vreme, i na kontaktu i preglednim stranicama. Usluge su spisak sa jednim linkom po
+usluzi, marke tri u redu na telefonu, "Zašto mi" i pitanja bez kartica, pitanje o ceni
+je prvo i otvoreno. Kvarovi na stranicama marki su na vrhu i vode na uslugu. Žuta
+linija i rupice table za alat su iz radionice. Naslovna je na telefonu kraća za
+trećinu. Naslovi, opisi, H1, H2, tekst članaka i recenzije nisu menjani.
+
 ## [2.55.0] - 2026-12-31
 
 Poziv na prvom mestu (epic #155, prva stavka). Naslovna, završna sekcija i traka na

@@ -1,35 +1,17 @@
 # PHOTO-CREDITS.md - poreklo fotografija
 
-Sve fotografije u `src/assets/services/` preuzete su sa Pexels-a
-(https://www.pexels.com/license/). Pexels licenca dozvoljava besplatno
-korišćenje u komercijalne svrhe bez obaveznog navođenja autora; autori se
-ovde navode radi evidencije porekla (zahtev iz issue #3).
+Od 2.56.0 na sajtu su samo prave fotografije majstora Dejana. Pexels fotografije
+usluga i AI slika sa naslovne su uklonjene.
 
-## Kartice usluga (`/usluge/`)
-
-| Fajl | Usluga | Izvor | Fotograf |
-|---|---|---|---|
-| `majstor-popravka.jpg` | Popravka veš mašina - svi kvarovi | https://www.pexels.com/photo/38190070/ | Bulat843 |
-| `pumpa-servis.jpg` | Zamena i popravka pumpi | https://www.pexels.com/photo/35290675/ | Bulat843 |
-| `bubanj-masine.jpg` | Zamena ležajeva i zaptivača | https://www.pexels.com/photo/34397245/ | Vlad Deep |
-| `masina-van-funkcije.jpg` | Zamena grejača i termostata | https://www.pexels.com/photo/4700389/ | Ekaterina Belinskaya |
-| `kontrolni-panel.jpg` | Popravka programatora i elektronike | https://www.pexels.com/photo/8774642/ | Tima Miroshnichenko |
-| `masina-domacinstvo.jpg` | Preventivno održavanje i čišćenje | https://www.pexels.com/photo/5901622/ | cottonbro studio |
-
-Sve slike preuzete su u širini od 1600 px (`?auto=compress&w=1600`); Astro
-(`astro:assets`) ih pri build-u optimizuje na širine 480 / 768 / 1200.
-
-## Naslovna i deljenje (Hero & OpenGraph)
-
-| Fajl | Pozicija | Poreklo |
+| Fajl | Gde stoji | Isečeno iz |
 |---|---|---|
-| `src/assets/hero/home-hero.jpg` | Homepage Hero pozadina (LCP) | Namenska AI fotografija servisera veš mašine na terenu sa mernim instrumentom (1920×1080) |
-| `public/og-default.jpg` | OpenGraph slika za deljenje linka | Namenska grafika servisa veš mašina u Beogradu (1200×630) |
-
-## Preostalo (About / Team)
-
-Preostale roofing fotografije na `/o-nama/` (`crew-framing.jpg` i `marcus-rivera.jpg` kao placeholder za majstora Dejana) ostaju otvorene u okviru issue #3 dok se ne obezbede stvarne fotografije majstora Dejana i radionice.
-
+| `workshop/radionica-zid-sa-alatom.jpg` | naslovna, marke, svi kvarovi | `gallery/radionica-kljucevi-burgije-kompresor.jpg` |
+| `workshop/rezervni-delovi-pumpe-cetkice.jpg` | pumpe | `gallery/radionica-kljucevi-burgije-kompresor.jpg` |
+| `workshop/rezervni-delovi-grejaci-elektronika.jpg` | grejači | `gallery/radni-sto-alat-rezervni-delovi.jpg` |
+| `workshop/radni-sto-lemilica-alat.jpg` | programator i elektronika | `gallery/radni-sto-alat-rezervni-delovi.jpg` |
+| `workshop/kazani-ves-masina-na-polici.jpg` | ležajevi i zaptivači | `gallery/kazani-bubnjevi-rezervni-delovi.jpg` |
+| `workshop/candy-ves-masina-u-kombiju.jpg` | naslovna, Candy, održavanje | `gallery/preuzimanje-candy-ves-masine-kombi.jpg` |
+| `public/og-default.jpg` | slika pri deljenju linka | zid sa alatom, naslov i telefon |
 
 ## Naše fotografije (prave, od 2026-09-17)
 
