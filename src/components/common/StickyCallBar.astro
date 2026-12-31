@@ -1,6 +1,6 @@
 ---
 /**
- * Mobile sticky action bar (§7.2): Call Now + Free Quote pinned to the
+ * Mobile sticky action bar (§7.2): call (bright), Viber when set, and quote pinned to the
  * bottom of the viewport on small screens, appearing after the visitor
  * scrolls past the first screen. Body padding is toggled together with
  * the bar so it never covers page content.
@@ -18,22 +18,33 @@ import OpenStatusDot from './OpenStatusDot.astro';
   id="sticky-call-bar"
   aria-label="Brzi kontakt"
   data-link-location="callbar"
-  class="fixed inset-x-0 bottom-0 z-40 grid translate-y-full grid-cols-2 shadow-[0_-4px_12px_rgba(15,23,42,0.15)] transition-transform duration-300 lg:hidden"
+  class="fixed inset-x-0 bottom-0 z-40 flex translate-y-full shadow-[0_-4px_12px_rgba(15,23,42,0.15)] transition-transform duration-300 lg:hidden"
 >
   <a
     href={siteConfig.phoneHref}
-    class="flex min-h-[56px] items-center justify-center gap-2 bg-dark font-heading text-base font-bold uppercase tracking-wide text-white"
+    class="flex min-h-[56px] flex-[3] items-center justify-center gap-2 bg-primary font-heading text-base font-bold uppercase tracking-wide text-on-primary"
   >
-    <OpenStatusDot />
-    <Icon name="phone" class="h-5 w-5 text-primary" />
-    Pozovite odmah
+    <OpenStatusDot inLink />
+    <Icon name="phone" class="h-5 w-5" />
+    Pozovite
   </a>
+  {
+    siteConfig.viberHref && (
+      <a
+        href={siteConfig.viberHref}
+        class="flex min-h-[56px] flex-[2] items-center justify-center gap-2 bg-[#665cac] font-heading text-base font-bold uppercase tracking-wide text-white"
+      >
+        <Icon name="message-circle" class="h-5 w-5" />
+        Viber
+      </a>
+    )
+  }
   <a
     href="/zatrazi-ponudu/"
-    class="flex min-h-[56px] items-center justify-center gap-2 bg-primary font-heading text-base font-bold uppercase tracking-wide text-on-primary"
+    class="flex min-h-[56px] flex-[2] items-center justify-center gap-2 bg-dark font-heading text-base font-bold uppercase tracking-wide text-white"
   >
-    <Icon name="file-text" class="h-5 w-5" />
-    Zatražite ponudu
+    <Icon name="file-text" class="h-5 w-5 text-primary" />
+    Ponuda
   </a>
 </nav>
 

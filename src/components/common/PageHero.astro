@@ -7,6 +7,7 @@ import type { ImageMetadata } from 'astro';
 import { Image } from 'astro:assets';
 import Breadcrumbs from './Breadcrumbs.astro';
 import type { Crumb } from './Breadcrumbs.astro';
+import ContactActions from './ContactActions.astro';
 
 interface Props {
   title: string;
@@ -14,9 +15,14 @@ interface Props {
   crumbs: Crumb[];
   image?: ImageMetadata;
   imageAlt?: string;
+  /** Small caption, e.g. "Ilustracija" for an AI-made picture. */
+  imageCaption?: string;
+  /** Contact buttons and the free visit / warranty line under the lead. */
+  actions?: boolean;
 }
 
-const { title, lead, crumbs, image, imageAlt = '' } = Astro.props;
+const { title, lead, crumbs, image, imageAlt = '', imageCaption, actions = false } =
+  Astro.props;
 ---
 
 <section class="relative bg-dark text-white">
@@ -42,6 +48,17 @@ const { title, lead, crumbs, image, imageAlt = '' } = Astro.props;
       {title}
     </h1>
     {lead && <p class="mt-4 max-w-2xl text-lg leading-relaxed text-slate-200">{lead}</p>}
+    {
+      actions && (
+        <>
+          <ContactActions />
+          <p class="mt-5 text-sm font-medium text-slate-200">
+            Dolazak i konstatacija su besplatni uz popravku. Garancija na delove traje godinu dana.
+          </p>
+        </>
+      )
+    }
     <slot />
   </div>
+  {imageCaption && <p class="absolute bottom-2 right-3 text-xs text-slate-300">{imageCaption}</p>}
 </section>
