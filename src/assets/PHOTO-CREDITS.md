@@ -35,6 +35,6 @@ Preostale roofing fotografije na `/o-nama/` (`crew-framing.jpg` i `marcus-rivera
 
 | Fajl | Poreklo |
 |---|---|
-| `src/assets/gallery/*.jpg` (8 fotografija: lokal, kombi, radionica, preuzimanje, zamena ležajeva, servis Gorenje, kazani, radni sto) | Fotografije iz radionice majstora Dejana (Viber, 2026-09-16) - pravi lokal na Vidikovačkom vencu i pravi terenski posao. |
+| `src/assets/gallery/*.jpg` (8 fotografija: lokal, kombi, radionica, preuzimanje, zamena ležajeva, Gorenje sušilica, kazani, radni sto) | Fotografije iz radionice majstora Dejana (Viber, 2026-09-16) - pravi lokal na Vidikovačkom vencu i pravi terenski posao. |
 
 Placeholder stock fotografije (crew-framing, marcus-rivera) uklonjene.
