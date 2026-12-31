@@ -4,6 +4,13 @@ All notable changes to this fork are documented here. The format loosely
 follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.54.2] - 2026-12-31
+
+O nama: fotografija Gorenje mašine u galeriji prikazuje sušilicu (puna vrata,
+poklopac kondenzatora dole levo, nema fioke za deterdžent), pa su alt tekst i
+ime fajla ispravljeni. Fotografija je prava, iz radionice; sušilice se i
+servisiraju (#152).
+
 ## [2.54.1] - 2026-12-31
 
 Gorenje kodovi grešaka provereni po Gorenjevom servisnom uputstvu
