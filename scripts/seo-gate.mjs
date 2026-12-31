@@ -13,6 +13,11 @@
 // score is by design. Today: 404 and /hvala (intentional noindex, thin by
 // design). Only their crawl.noindex error is excused; any other error fails.
 //
+// Excused everywhere: schema.rich.website. aeolint wants a SearchAction on
+// every WebSite node for the sitelinks search box, which Google retired in
+// 2024. The site has no search, so the homepage WebSite node (site name)
+// must not claim one.
+//
 // Env overrides: SEO_GATE_WARN, SEO_GATE_FAIL, SEO_GATE_ALLOW, SEO_GATE_SKIP.
 
 import { execFileSync } from 'node:child_process';
@@ -75,7 +80,10 @@ const lines = [];
 for (const page of report.pages) {
   const allowed = ALLOW.includes(page.source);
   const errors = (page.findings ?? []).filter(
-    (f) => f.severity === 'error' && !(allowed && f.id === 'crawl.noindex'),
+    (f) =>
+      f.severity === 'error' &&
+      f.id !== 'schema.rich.website' &&
+      !(allowed && f.id === 'crawl.noindex'),
   );
   // Any real error fails even on allowlisted pages; the score floor only
   // applies to non-allowlisted pages.

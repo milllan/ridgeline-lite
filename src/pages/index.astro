@@ -21,6 +21,7 @@ import FaqSection from '../components/sections/FaqSection.astro';
 import BrandLogos from '../components/sections/BrandLogos.astro';
 import SectionHeading from '../components/common/SectionHeading.astro';
 import { siteConfig } from '../config/site';
+import { buildWebSite } from '../lib/schema';
 
 const services = (await getPublished('services')).sort(
   (a, b) => a.data.order - b.data.order,
@@ -51,6 +52,8 @@ const homeFaq = [
   },
 ];
 
+const webSiteSchema = buildWebSite(Astro.site!);
+
 // Preload the hero image (the LCP element).
 const heroPreload = await getImage({
   src: heroImage,
@@ -65,6 +68,12 @@ const heroPreload = await getImage({
   description={siteConfig.seo.defaultDescription}
   faq={homeFaq}
 >
+  <script
+    is:inline
+    slot="head"
+    type="application/ld+json"
+    set:html={JSON.stringify(webSiteSchema)}
+  />
   <link
     slot="head"
     rel="preload"
