@@ -4,6 +4,20 @@ All notable changes to this fork are documented here. The format loosely
 follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.55.0] - 2026-12-31
+
+Poziv na prvom mestu (epic #155, prva stavka). Naslovna, završna sekcija i traka na
+telefonu: poziv je istaknuto dugme, ponuda je druga. Stranice marki, usluga i
+lokacija imaju dugme za poziv odmah ispod naslova, uz red o besplatnom dolasku i
+godinu dana garancije na delove. H1 na naslovnoj je "Popravka veš mašina u
+Beogradu", marke su u tekstu ispod. Oznake poverenja stoje jednom, uklonjeni su
+futer traka i ukrasni sjaj. Poslate forme šalju GA4 događaj generate_lead. O nama:
+garancija od godinu dana je na delove, kao na ostalim stranicama. Gorenje,
+Whirlpool i Samsung traže kod telefonom umesto fotografije koju nije bilo kako
+poslati. AI slika na naslovnoj i stranicama marki ima natpis "Ilustracija". Viber
+dugme stoji uz poziv (naslovna, stranice, traka na telefonu, kontakt); broj je
+proveren na Viberu. Prazan `viberHref` ga skriva svuda.
+
 ## [2.54.2] - 2026-12-31
 
 O nama: fotografija Gorenje mašine u galeriji prikazuje sušilicu (puna vrata,

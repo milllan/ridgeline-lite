@@ -31,10 +31,8 @@ export const siteConfig = {
   logoSuffix: '',
   /** Subline under the logo lock-up (empty = hidden). */
   logoSubtitle: 'Majstor Dejan · Beograd',
-  // Tagline: owner wording 2026-09-16 (brand list for SEO; Indesit is in
-  // the meta description, tagline keeps 6 + "i dr." for length).
-  tagline:
-    'Popravka veš mašina Beograd. Gorenje, Whirlpool, Indesit, Candy, Ariston, Beko, LG i dr. Majstor Dejan',
+  /** Homepage H1. The brand list is in the hero text (#155). */
+  tagline: 'Popravka veš mašina u Beogradu',
   /** Identity line shown in the top bar and footer. NOTE: no registered
    * business yet (2026-09) - must NOT claim registration; reword when it
    * gets registered. */
@@ -46,6 +44,10 @@ export const siteConfig = {
   phone: '065/365-33-79',
   /** tel: link version of the phone number (digits only). */
   phoneHref: 'tel:+381653653379',
+  /** Viber chat link; empty = no Viber button anywhere. Same number as
+   * `phone` (owner: the only number for calls and leads), confirmed on
+   * Viber 2026-12-31. */
+  viberHref: 'viber://chat?number=%2B381653653379',
   // Owner-confirmed 2026-09-20. Domain mailbox on sculpiflex (HestiaCP);
   // webmail/IMAP creds are root-only on the server
   // (/root/.mail-kontakt-servisvesmasina-creds).

@@ -1,26 +1,18 @@
 ---
 /**
  * Full-screen home hero: background photo with dark overlay, value
- * proposition, dual CTA (quote + click-to-call), and a trust strip.
+ * proposition, contact buttons (call first) and the rating.
  */
 import { Image } from 'astro:assets';
 import heroImage from '../../assets/hero/home-hero.jpg';
 import { siteConfig } from '../../config/site';
 import { getAggregateRating } from '../../lib/reviews';
-import Button from '../common/Button.astro';
+import ContactActions from '../common/ContactActions.astro';
 import Icon from '../common/Icon.astro';
 
 const rating = await getAggregateRating();
 
-// Hero badges are translated in place (they do NOT duplicate
-// siteConfig.trustBadges - TrustBar already renders that array directly
-// below this section on the home page, so reusing it here would show the
-// same five badges twice on one screen).
-const heroBadges = [
-  { icon: 'shield-check', label: 'Garancija na rad i delove' },
-  { icon: 'badge-check', label: 'Originalni delovi' },
-  { icon: 'star', label: `${rating.average}★ prosek · ${rating.count} recenzija` },
-];
+// Only the rating here: TrustBar, right below, is the one place for badges.
 ---
 
 <section class="relative bg-dark text-white">
@@ -45,25 +37,14 @@ const heroBadges = [
       {siteConfig.tagline}
     </h1>
     <p class="mt-5 max-w-2xl text-lg leading-relaxed text-slate-200">
-      Ako mašina tutnji pri centrifugi ili uopšte ne izbacuje vodu, dolazimo brzo na vašu adresu u Beogradu. Popravljamo sve marke. Ugrađujemo originalne delove i dajemo garanciju na rad i delove.
+      Ako mašina tutnji pri centrifugi ili uopšte ne izbacuje vodu, dolazimo brzo na vašu adresu u Beogradu. Popravljamo Gorenje, Whirlpool, Indesit, Candy, Ariston, Beko, LG i druge marke. Ugrađujemo originalne delove i dajemo garanciju na rad i delove.
     </p>
-    <div class="mt-8 flex flex-wrap items-center gap-4">
-      <Button href="/zatrazi-ponudu/" size="lg">Zatražite ponudu</Button>
-      <Button href={siteConfig.phoneHref} variant="outline-light" size="lg">
-        <Icon name="phone" class="h-5 w-5" />
-        Pozovite {siteConfig.phone}
-      </Button>
-    </div>
+    <ContactActions />
 
-    <ul class="mt-12 flex flex-wrap gap-x-8 gap-y-3">
-      {
-        heroBadges.map((badge) => (
-          <li class="flex items-center gap-2 text-sm font-medium text-slate-200">
-            <Icon name={badge.icon} class="h-5 w-5 text-primary" />
-            {badge.label}
-          </li>
-        ))
-      }
-    </ul>
+    <p class="mt-8 flex items-center gap-2 text-sm font-medium text-slate-200">
+      <Icon name="star" class="h-5 w-5 text-primary" />
+      {rating.average}★ prosek · {rating.count} recenzija
+    </p>
   </div>
+  <p class="absolute bottom-2 right-3 text-xs text-slate-300">Ilustracija</p>
 </section>

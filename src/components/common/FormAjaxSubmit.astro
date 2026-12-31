@@ -10,6 +10,31 @@
 ---
 
 <script>
+  /**
+   * Count the sent form in GA4, then open the thank-you page once: when
+   * the event is out, or after 0.8 s if the tag is slow or blocked.
+   * gtag exists only on the live domain (BaseLayout).
+   */
+  function goToThankYou() {
+    let left = false;
+    const go = () => {
+      if (left) return;
+      left = true;
+      window.location.assign('/hvala/');
+    };
+    const { gtag } = window as { gtag?: (...args: unknown[]) => void };
+    if (!gtag) return go();
+    window.setTimeout(go, 800);
+    try {
+      gtag('event', 'generate_lead', {
+        form_page: window.location.pathname,
+        event_callback: go,
+      });
+    } catch {
+      go();
+    }
+  }
+
   function enhanceFormspreeForms() {
     const forms = document.querySelectorAll<HTMLFormElement>(
       'form[action*="formspree.io"]',
@@ -38,7 +63,7 @@
             headers: { Accept: 'application/json' },
           });
           if (response.ok) {
-            window.location.assign('/hvala/');
+            goToThankYou();
             return;
           }
         } catch {

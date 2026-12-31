@@ -1,0 +1,28 @@
+---
+/**
+ * Contact buttons for dark sections, in one fixed order: call, Viber,
+ * quote form. Calls are the main job of the site, so the call is always
+ * the bright button. Viber renders only when siteConfig.viberHref is set.
+ */
+import { siteConfig } from '../../config/site';
+import Button from './Button.astro';
+import Icon from './Icon.astro';
+import OpenStatusDot from './OpenStatusDot.astro';
+---
+
+<div class="mt-8 flex flex-wrap items-center gap-4">
+  <Button href={siteConfig.phoneHref} size="lg">
+    <OpenStatusDot inLink />
+    <Icon name="phone" class="h-5 w-5" />
+    Pozovite {siteConfig.phone}
+  </Button>
+  {
+    siteConfig.viberHref && (
+      <Button href={siteConfig.viberHref} variant="viber" size="lg">
+        <Icon name="message-circle" class="h-5 w-5" />
+        Viber
+      </Button>
+    )
+  }
+  <Button href="/zatrazi-ponudu/" variant="outline-light" size="lg">Zatražite ponudu</Button>
+</div>
