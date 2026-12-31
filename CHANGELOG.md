@@ -4,6 +4,25 @@ All notable changes to this fork are documented here. The format loosely
 follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.54.0] - 2026-12-31
+
+Merenje poziva, forme, linkovi i prave fotografije. (1) GA4 događaji
+phone_click i viber_click sa parametrom link_location (header, footer,
+callbar, content): jedan delegirani listener u BaseLayout, uz gtag kod, pa ga
+demo build ne sadrži. Broji dodire, ne ostvarene pozive. Sajt trenutno nema
+Viber link; događaj počinje da stiže čim se prvi doda. (2) StatCounter se
+učitava samo na produkcionom domenu (demo build ga je do sada takođe
+učitavao); GA4 i StatCounter dele istu proveru. (3) Email i adresa u formama
+nisu više obavezni, ime i telefon ostaju. Formspree prihvata prazna polja.
+(4) Nazivi kvarova u tekstu (14 brendova, popravka, grejači, Novi Beograd)
+vode na postojeće stranice usluga, najviše 4 po stranici, bez izmene teksta.
+(5) Pet stranica lokacija dobija po jednu pravu fotografiju iz galerije
+(novo opciono polje photo u opstine kolekciji); opis i potpis ne tvrde da je
+snimak iz te opštine. (6) WebSite JSON-LD na početnoj, publisher pokazuje na
+#local-business; seo-gate izuzima samo nalaz schema.rich.website, jer traži
+SearchAction za ukinuti Google sitelinks search box, a sajt nema pretragu.
+dateModified ažuriran na izmenjenim stranicama.
+
 ## [2.53.0] - 2026-10-01
 
 SEO druga runda (vlasnička odluka na #147): autorski razdvojeni i preostalih 8
