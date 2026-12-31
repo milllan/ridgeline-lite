@@ -44,6 +44,22 @@ export async function buildLocalBusiness(site: URL) {
 }
 
 /**
+ * WebSite node for the homepage (Google reads the site name from it).
+ * The publisher points at the LocalBusiness entity by @id.
+ */
+export function buildWebSite(site: URL) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    '@id': new URL('/#website', site).href,
+    name: siteConfig.seo.siteName,
+    url: site.href,
+    inLanguage: 'sr-Latn',
+    publisher: { '@id': new URL('/#local-business', site).href },
+  };
+}
+
+/**
  * FAQPage structured data for a page's FAQ block (epic #28 C, #22 §3).
  * Consumes the same FaqItem[] the FaqSection renders, so the visible
  * answers and the schema can never drift apart.

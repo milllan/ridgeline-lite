@@ -70,7 +70,7 @@ const reviews = defineCollection({
  */
 const opstine = defineCollection({
   loader: glob({ pattern: '**/[^_]*.mdx', base: './src/content/opstine' }),
-  schema: z.object({
+  schema: ({ image }) => z.object({
     title: z.string(),
     /**
      * First publication date (seeded from git history 2026-09-29) and
@@ -90,6 +90,14 @@ const opstine = defineCollection({
     seoDescription: z.string().max(220).optional(),
     excerpt: z.string().max(220),
     naselja: z.array(z.string()).min(1),
+    /**
+     * Real photo from src/assets/gallery (never stock or generated). Alt and
+     * caption say what the photo shows; they must not suggest it was taken
+     * in this municipality unless it was.
+     */
+    photo: z
+      .object({ image: image(), alt: z.string(), caption: z.string() })
+      .optional(),
     order: z.number().int(),
     /** Optional opština FAQ - renders FaqSection + FAQPage schema. */
     faq: z
