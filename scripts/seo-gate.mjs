@@ -74,6 +74,11 @@ try {
 }
 if (!report) process.exit(1);
 
+// Only this exact finding: any other missing WebSite property still fails.
+const isRetiredSearchBox = (f) =>
+  f.id === 'schema.rich.website' &&
+  f.detail === 'Missing required: potentialAction, potentialAction (SearchAction)';
+
 let warns = 0;
 let fails = 0;
 const lines = [];
@@ -82,7 +87,7 @@ for (const page of report.pages) {
   const errors = (page.findings ?? []).filter(
     (f) =>
       f.severity === 'error' &&
-      f.id !== 'schema.rich.website' &&
+      !(page.source === 'dist/index.html' && isRetiredSearchBox(f)) &&
       !(allowed && f.id === 'crawl.noindex'),
   );
   // Any real error fails even on allowlisted pages; the score floor only
