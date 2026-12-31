@@ -4,6 +4,7 @@
  * Rakovica first; 2nd opština = one content file, zero code changes.
  */
 import { render } from 'astro:content';
+import { Image } from 'astro:assets';
 import { getPublished } from '../../lib/collections';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/common/PageHero.astro';
@@ -68,6 +69,27 @@ const services = (await getPublished('services')).sort((a, b) => a.data.order - 
       <div class="prose max-w-none">
         <Content />
       </div>
+
+      {
+        opstina.data.photo && (
+          <figure class="mt-8">
+            <Image
+              src={opstina.data.photo.image}
+              alt={opstina.data.photo.alt}
+              width={1200}
+              height={900}
+              fit="cover"
+              widths={[400, 704, 1200]}
+              sizes="(min-width: 768px) 704px, calc(100vw - 2rem)"
+              class="w-full rounded-lg"
+              loading="lazy"
+            />
+            <figcaption class="mt-2 text-sm text-slate-500">
+              {opstina.data.photo.caption}
+            </figcaption>
+          </figure>
+        )
+      }
 
       <h2 class="mt-10 font-heading text-xl font-bold uppercase text-dark">
         Neka od naselja u opštini {opstina.data.title.replace('Servis veš mašina ', '')} koja pokrivamo su:
