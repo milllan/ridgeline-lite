@@ -4,6 +4,13 @@ All notable changes to this fork are documented here. The format loosely
 follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.54.1] - 2026-12-31
+
+Gorenje kodovi grešaka provereni po Gorenjevom servisnom uputstvu
+(4-022-0414, PG3) i zvaničnom uputstvu za upotrebu novijih modela. F5 je bio
+pogrešan (kvar upravljačke elektronike, ne motora); dodati E kodovi, F9/E9 i
+E12; napisano je koji brojevi znače isto uz F i E, a koji ne.
+
 ## [2.54.0] - 2026-12-31
 
 Merenje poziva, forme, linkovi i prave fotografije. (1) GA4 događaji
