@@ -1,44 +1,49 @@
 ---
 /**
- * Grid of service cards. Each card title links to the service's detail
- * page (/usluge/[slug]/, generated from the services collection) and
- * "Zatražite ponudu" stays as the secondary action. Titles link to
- * details everywhere the grid renders - home, brand and opština pages
- * alike (epic #112 task 9: cards must not dead-end in the quote form).
+ * Services, each one a single link to its page (/usluge/[slug]/).
+ *  - default: list on phones, cards from sm up, with the first sentence
+ *    of the excerpt (the symptoms).
+ *  - compact: titles only, for brand and location pages.
  */
 import type { CollectionEntry } from 'astro:content';
 import Icon from '../common/Icon.astro';
 
 interface Props {
   services: CollectionEntry<'services'>[];
+  compact?: boolean;
 }
 
-const { services } = Astro.props;
+const { services, compact = false } = Astro.props;
 const detailHref = (service: CollectionEntry<'services'>) =>
   `/usluge/${service.id.replace(/\.mdx$/, '')}/`;
+const firstSentence = (text: string) => text.split(/(?<=[.?!])\s/)[0];
 ---
 
-<div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+<ul class:list={['grid grid-cols-1 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3', !compact && 'lg:gap-6']}>
   {
     services.map((service) => (
-      <div class="flex flex-col rounded-lg border border-slate-200 bg-white p-6 shadow-sm">
-        <span class="flex h-12 w-12 items-center justify-center rounded-md bg-primary/10 text-primary">
-          <Icon name={service.data.icon} class="h-6 w-6" />
-        </span>
-        <h3 class="mt-4 font-heading text-xl font-bold uppercase text-dark">
-          <a href={detailHref(service)} class="transition-colors hover:text-primary-ink">
-            {service.data.title}
-          </a>
-        </h3>
-        <p class="mt-2 flex-1 text-sm leading-relaxed text-slate-600">{service.data.excerpt}</p>
+      <li>
         <a
-          href="/zatrazi-ponudu/"
-          class="mt-4 inline-flex items-center gap-1.5 font-heading text-sm font-semibold uppercase tracking-wide text-primary-ink hover:text-dark"
+          href={detailHref(service)}
+          class:list={[
+            'group flex h-full gap-4 border-b border-slate-200 py-4 transition-colors sm:rounded-lg sm:border sm:bg-white sm:hover:border-primary',
+            compact ? 'items-center sm:p-4' : 'items-start sm:p-6',
+          ]}
         >
-          Zatražite ponudu
-          <Icon name="arrow-right" class="h-4 w-4" />
+          <Icon name={service.data.icon} class="h-6 w-6 shrink-0 text-primary" />
+          <span class="min-w-0 flex-1 break-words">
+            <span class="block font-heading text-xl font-bold uppercase leading-tight text-dark group-hover:text-primary-ink">
+              {service.data.title}
+            </span>
+            {!compact && (
+              <span class="mt-1.5 block text-sm leading-relaxed text-slate-600">
+                {firstSentence(service.data.excerpt)}
+              </span>
+            )}
+          </span>
+          <Icon name="chevron-right" class="h-5 w-5 shrink-0 self-center text-slate-400 group-hover:text-primary" />
         </a>
-      </div>
+      </li>
     ))
   }
-</div>
+</ul>

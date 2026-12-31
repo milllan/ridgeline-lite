@@ -12,7 +12,7 @@ const { onDark = false } = Astro.props;
 <span class="flex min-w-0 items-center gap-2.5">
   <img
     src="/logo-masina-za-ves-servis-beograd.svg"
-    class="h-11 w-11 shrink-0"
+    class="h-9 w-9 shrink-0 sm:h-11 sm:w-11"
     alt="Servis veš mašina, Beograd"
     width="44"
     height="44"
@@ -20,7 +20,7 @@ const { onDark = false } = Astro.props;
   <span class="flex min-w-0 flex-col leading-none">
     <span
       class:list={[
-        'font-heading text-2xl font-bold uppercase tracking-wide min-w-0',
+        'font-heading text-lg font-bold uppercase leading-none tracking-wide min-w-0 sm:text-2xl',
         onDark ? 'text-white' : 'text-dark',
       ]}
     >

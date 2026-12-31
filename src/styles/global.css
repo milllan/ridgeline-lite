@@ -102,6 +102,37 @@
   }
 }
 
+@layer components {
+  /* Dejan's workshop: holes of a tool board on dark sections, and the
+     yellow line that runs along his walls. */
+  .pegboard {
+    background-image: radial-gradient(circle, rgb(255 255 255 / 0.07) 1.5px, transparent 2px);
+    background-size: 22px 22px;
+  }
+  .wall-line {
+    border-bottom: 5px solid #f0d91c;
+  }
+
+  /* The phone rings when a call button is pointed at. */
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    a[href^='tel:']:hover svg {
+      animation: phone-ring 0.5s ease-in-out;
+    }
+  }
+}
+
+@keyframes phone-ring {
+  25% {
+    rotate: -14deg;
+  }
+  50% {
+    rotate: 12deg;
+  }
+  75% {
+    rotate: -8deg;
+  }
+}
+
 @layer utilities {
   /* Skip-to-content link: hidden until focused. */
   .skip-link {
@@ -134,7 +165,7 @@
   --tw-prose-body: #475569; /* slate-600 - body ink used across sections */
   --tw-prose-bold: var(--rl-dark);
   --tw-prose-headings: var(--rl-dark); /* follows the active color scheme */
-  --tw-prose-links: var(--rl-accent-ink); /* AA link ink on light surfaces */
+  --tw-prose-links: var(--rl-primary-ink); /* AA link ink on light surfaces */
   --tw-prose-th-borders: #cbd5e1; /* slate-300 */
   --tw-prose-td-borders: #e2e8f0; /* slate-200 */
 }

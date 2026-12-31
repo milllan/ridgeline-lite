@@ -34,7 +34,7 @@ const published = new Set(
 const visible = brands.filter((brand) => brand.slug !== exclude && published.has(brand.slug));
 ---
 
-<section class="bg-surface py-14 md:py-16" aria-labelledby="marke-heading">
+<section class="bg-surface py-10 md:py-16" aria-labelledby="marke-heading">
   <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
     <h2 id="marke-heading" class="text-center font-heading text-xl font-bold uppercase tracking-wide text-dark sm:text-2xl">
       {heading}
@@ -59,7 +59,7 @@ const visible = brands.filter((brand) => brand.slug !== exclude && published.has
         </div>
       </div>
     ) : (
-      <ul class="mt-8 flex flex-wrap justify-center gap-4">
+      <ul class="mt-6 flex flex-wrap justify-center gap-2 sm:mt-8 sm:gap-4">
         {visible.map((brand) => (
           <BrandLogoTile brand={brand} variant="grid" />
         ))}

@@ -134,7 +134,7 @@ const services = (await getPublished('services')).sort((a, b) => a.data.order - 
         Usluge servis mašine za veš na lokaciji {opstina.data.title.replace('Servis veš mašina ', '')}
       </h2>
       <div class="mt-8">
-        <ServicesGrid services={services} />
+        <ServicesGrid services={services} compact />
       </div>
     </div>
   </section>
