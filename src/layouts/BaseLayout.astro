@@ -32,6 +32,11 @@ const faqSchema = Astro.props.faq?.length
   ? buildFaqPage(Astro.props.faq, new URL(Astro.url.pathname, Astro.site!))
   : null;
 
+/** Analytics (GA4 and StatCounter) render only in builds for the live domain. */
+const isProductionSite =
+  import.meta.env.PROD &&
+  Astro.site?.origin === 'https://servisvesmasina-beograd.co.rs';
+
 /**
  * GA4 events for taps on phone and Viber links: `phone_click` and
  * `viber_click`. `link_location` comes from the nearest
@@ -59,9 +64,8 @@ gtag('event',a.protocol==='tel:'?'phone_click':'viber_click',{link_location:box?
     <script is:inline type="application/ld+json" set:html={JSON.stringify(orgSchema)} />
     {faqSchema && <script is:inline type="application/ld+json" set:html={JSON.stringify(faqSchema)} />}
     {
-      import.meta.env.PROD &&
-        siteConfig.analytics.ga4MeasurementId &&
-        Astro.site?.origin === 'https://servisvesmasina-beograd.co.rs' && (
+      isProductionSite &&
+        siteConfig.analytics.ga4MeasurementId && (
         <>
           <script
             is:inline
@@ -77,7 +81,7 @@ gtag('event',a.protocol==='tel:'?'phone_click':'viber_click',{link_location:box?
       )
     }
     {
-      import.meta.env.PROD &&
+      isProductionSite &&
         siteConfig.analytics.statcounterProject > 0 && (
         <>
           <script
