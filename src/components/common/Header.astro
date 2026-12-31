@@ -20,7 +20,7 @@ const isActive = (href: string) =>
 ---
 
 <!-- Utility top bar -->
-<div class="hidden bg-dark text-sm text-slate-300 md:block">
+<div data-link-location="header" class="hidden bg-dark text-sm text-slate-300 md:block">
   <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-2 sm:px-6 lg:px-8">
     <p class="flex items-center gap-2">
       <Icon name="shield-check" class="h-4 w-4 text-primary" />
@@ -49,7 +49,7 @@ const isActive = (href: string) =>
 </div>
 
 <!-- Sticky main bar -->
-<header class="sticky top-0 z-50 border-b border-slate-200 bg-white shadow-sm">
+<header data-link-location="header" class="sticky top-0 z-50 border-b border-slate-200 bg-white shadow-sm">
   <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
     <a href="/" class="min-w-0" aria-label={`${siteConfig.name}, Početna`}>
       <Logo />

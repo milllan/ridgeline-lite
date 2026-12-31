@@ -31,6 +31,19 @@ const orgSchema = await buildLocalBusiness(Astro.site!);
 const faqSchema = Astro.props.faq?.length
   ? buildFaqPage(Astro.props.faq, new URL(Astro.url.pathname, Astro.site!))
   : null;
+
+/**
+ * GA4 events for taps on phone and Viber links: `phone_click` and
+ * `viber_click`. `link_location` comes from the nearest
+ * [data-link-location] wrapper (header, footer, callbar); everything else
+ * is page content. A tap is not a completed call.
+ */
+const contactTapTracking = `document.addEventListener('click',function(e){
+var a=e.target.closest('a[href^="tel:"],a[href^="viber:"]');
+if(!a)return;
+var box=a.closest('[data-link-location]');
+gtag('event',a.protocol==='tel:'?'phone_click':'viber_click',{link_location:box?box.dataset.linkLocation:'content'});
+},true);`;
 ---
 
 <!doctype html>
@@ -59,6 +72,7 @@ const faqSchema = Astro.props.faq?.length
             is:inline
             set:html={`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${siteConfig.analytics.ga4MeasurementId}');`}
           />
+          <script is:inline set:html={contactTapTracking} />
         </>
       )
     }
