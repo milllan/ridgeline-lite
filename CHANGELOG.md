@@ -15,7 +15,8 @@ futer traka i ukrasni sjaj. Poslate forme šalju GA4 događaj generate_lead. O n
 garancija od godinu dana je na delove, kao na ostalim stranicama. Gorenje,
 Whirlpool i Samsung traže kod telefonom umesto fotografije koju nije bilo kako
 poslati. AI slika na naslovnoj i stranicama marki ima natpis "Ilustracija". Viber
-dugme je spremno i skriveno dok se ne upiše `viberHref`.
+dugme stoji uz poziv (naslovna, stranice, traka na telefonu, kontakt); broj je
+proveren na Viberu. Prazan `viberHref` ga skriva svuda.
 
 ## [2.54.2] - 2026-12-31
 

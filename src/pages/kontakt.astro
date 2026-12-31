@@ -137,6 +137,17 @@ const inputClass =
                 {siteConfig.phone}
               </a>
             </p>
+            {siteConfig.viberHref && (
+              <p>
+                <a
+                  href={siteConfig.viberHref}
+                  class="flex items-center gap-2.5 hover:text-primary-ink"
+                >
+                  <Icon name="message-circle" class="h-4 w-4 shrink-0 text-primary" />
+                  Pišite na Viber
+                </a>
+              </p>
+            )}
             {hasEmail && (
               <p>
                 <a

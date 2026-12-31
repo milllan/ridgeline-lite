@@ -45,9 +45,9 @@ export const siteConfig = {
   /** tel: link version of the phone number (digits only). */
   phoneHref: 'tel:+381653653379',
   /** Viber chat link; empty = no Viber button anywhere. Same number as
-   * `phone` (owner: the only number for calls and leads). Set it once the
-   * number is confirmed on Viber: 'viber://chat?number=%2B381653653379' */
-  viberHref: '',
+   * `phone` (owner: the only number for calls and leads), confirmed on
+   * Viber 2026-12-31. */
+  viberHref: 'viber://chat?number=%2B381653653379',
   // Owner-confirmed 2026-09-20. Domain mailbox on sculpiflex (HestiaCP);
   // webmail/IMAP creds are root-only on the server
   // (/root/.mail-kontakt-servisvesmasina-creds).
