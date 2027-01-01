@@ -1,6 +1,6 @@
 ---
 /**
- * Home hero: what, call, who answers, then the workshop photo. The call
+ * Home hero: what, call, who answers; the workshop photo on desktop. The call
  * button comes right after the first sentence, so it is on the first
  * screen on small phones too.
  */
@@ -8,14 +8,16 @@ import workshop from '../../assets/workshop/radionica-zid-sa-alatom.jpg';
 import { siteConfig } from '../../config/site';
 import { getAggregateRating } from '../../lib/reviews';
 import ContactActions from '../common/ContactActions.astro';
+import HeroBackdrop from '../common/HeroBackdrop.astro';
 import Icon from '../common/Icon.astro';
 import WorkshopPhoto from '../common/WorkshopPhoto.astro';
 
 const rating = await getAggregateRating();
 ---
 
-<section class="pegboard wall-line bg-dark text-white">
-  <div class="mx-auto max-w-7xl lg:grid lg:grid-cols-2 lg:items-center lg:gap-12 lg:px-8">
+<section class="wall-line relative bg-dark text-white">
+  <HeroBackdrop />
+  <div class="relative mx-auto max-w-7xl lg:grid lg:grid-cols-2 lg:items-center lg:gap-12 lg:px-8">
     <div class="px-4 py-10 sm:px-6 md:py-16 lg:px-0 lg:py-20">
       <p class="hidden font-heading text-lg font-semibold uppercase tracking-[0.2em] text-primary sm:block">
         Servis i popravka veš mašina · Beograd i okolina
@@ -35,7 +37,7 @@ const rating = await getAggregateRating();
         {rating.average}★ prosek · {rating.count} recenzija
       </p>
     </div>
-    <div class="lg:py-14">
+    <div class="hidden py-14 lg:block">
       <WorkshopPhoto src={workshop} alt="Zid sa alatom i radni sto u radionici majstora Dejana u Rakovici" />
     </div>
   </div>
