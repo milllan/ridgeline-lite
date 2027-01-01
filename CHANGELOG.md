@@ -4,6 +4,11 @@ All notable changes to this fork are documented here. The format loosely
 follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.56.3] - 2027-01-01
+
+Traka za poziv: dok je sakrivena, sada je stvarno nevidljiva. Na iPhone-u je stajala
+odmah ispod vidljivog dela i mogla je da se nazire kroz traku sa adresom.
+
 ## [2.56.2] - 2027-01-01
 
 Recenzije: prava recenzija sa Google profila (Pavle M.) umesto jedne postojeće, po
