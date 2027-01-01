@@ -1,7 +1,8 @@
 # PHOTO-CREDITS.md - poreklo fotografija
 
-Od 2.56.0 na sajtu su samo prave fotografije majstora Dejana. Pexels fotografije
-usluga i AI slika sa naslovne su uklonjene.
+Prave fotografije majstora Dejana, uz jednu ilustraciju: `hero/home-hero.jpg` je AI slika
+iza teksta na naslovnoj, markama i uslugama, sa natpisom "Ilustracija". Fotografije u
+zaglavlju se vide samo na desktopu.
 
 | Fajl | Gde stoji | Isečeno iz |
 |---|---|---|

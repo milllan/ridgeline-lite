@@ -1,0 +1,22 @@
+---
+/**
+ * The illustration of a repairman behind hero text, darkened so the text
+ * stays readable. It is AI-made, so it carries a small caption. The parent
+ * needs `relative`; its content needs `relative` too.
+ */
+import { Image } from 'astro:assets';
+import heroImage from '../../assets/hero/home-hero.jpg';
+---
+
+<Image
+  src={heroImage}
+  alt="Ilustracija: majstor pregleda veš mašinu"
+  widths={[768, 1080, 1440, 1920]}
+  sizes="100vw"
+  quality={55}
+  class="absolute inset-0 h-full w-full object-cover"
+  loading="eager"
+  fetchpriority="high"
+/>
+<div class="absolute inset-0 bg-dark/70 lg:bg-dark/80" aria-hidden="true"></div>
+<p class="absolute bottom-2 right-3 text-xs text-slate-300">Ilustracija</p>

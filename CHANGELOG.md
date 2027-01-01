@@ -4,6 +4,12 @@ All notable changes to this fork are documented here. The format loosely
 follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.56.1] - 2027-01-01
+
+Zaglavlja (odluka vlasnika): ilustracija majstora je opet iza teksta na naslovnoj,
+markama i uslugama. Na telefonu stoji umesto fotografije radionice, na desktopu je
+tamnija, iza nje. Natpis "Ilustracija" ostaje.
+
 ## [2.56.0] - 2026-12-31
 
 Redizajn "Dejanova radionica" (epic #155, peta stavka). Prave fotografije radionice
