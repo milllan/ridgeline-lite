@@ -4,6 +4,12 @@ All notable changes to this fork are documented here. The format loosely
 follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.56.2] - 2027-01-01
+
+Recenzije: prava recenzija sa Google profila (Pavle M.) umesto jedne postojeće, po
+odluci vlasnika. Kartica ima oznaku "Google recenzija", bez grada i usluge jer ih
+recenzija ne navodi. Prosek je i dalje 4,8 od 6.
+
 ## [2.56.1] - 2027-01-01
 
 Zaglavlja (odluka vlasnika): ilustracija majstora je opet iza teksta na naslovnoj,

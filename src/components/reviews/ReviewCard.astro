@@ -19,6 +19,12 @@ const dateLabel = review.data.date.toLocaleDateString('sr-Latn-RS', {
   // date can't roll back a month on a UTC-negative build machine.
   timeZone: 'UTC',
 });
+
+const { city, service, source } = review.data;
+/** Short reviews get larger type, so the card does not look empty. */
+const isShort = review.data.text.length < 120;
+const origin =
+  source === 'google' ? 'Google recenzija' : [city, service].filter(Boolean).join(' · ');
 ---
 
 <article
@@ -31,13 +37,13 @@ const dateLabel = review.data.date.toLocaleDateString('sr-Latn-RS', {
     <StarRating rating={review.data.rating} />
     <span class="text-xs text-slate-500">{dateLabel}</span>
   </div>
-  <p class="mt-4 flex-1 text-sm leading-relaxed text-slate-600">
+  <p class:list={['mt-4 flex-1 leading-relaxed text-slate-600', isShort ? 'text-lg' : 'text-sm']}>
     “{review.data.text}”
   </p>
   <footer class="mt-5 border-t border-slate-100 pt-4">
     <p class="font-semibold text-dark">{review.data.author}</p>
     <p class="mt-0.5 text-xs text-slate-500">
-      {review.data.city} · {review.data.service}
+      {origin}
     </p>
   </footer>
 </article>
