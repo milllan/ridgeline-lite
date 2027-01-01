@@ -55,10 +55,12 @@ const reviews = defineCollection({
   loader: file('./src/content/reviews.json'),
   schema: z.object({
     author: z.string(),
-    city: z.string(),
+    city: z.string().optional(),
     rating: z.number().int().min(1).max(5),
     date: z.coerce.date(),
-    service: z.string(),
+    service: z.string().optional(),
+    /** Set for reviews copied word for word from the Google listing. */
+    source: z.literal('google').optional(),
     text: z.string(),
   }),
 });
